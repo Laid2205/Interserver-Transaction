@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option csharp_namespace = "Transaction.Grpc";
+
+package transaction;
+
+service TransactionValidator {
+  rpc Validate (ValidateTransactionRequest) returns (ValidateTransactionResponse);
+}
+
+message ValidateTransactionRequest {
+  string transaction_id = 1;
+  bool service_a_ok = 2;
+  bool service_b_ok = 3;
+}
+
+message ValidateTransactionResponse {
+  bool success = 1;
+  string message = 2;
+}
